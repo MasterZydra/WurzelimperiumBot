@@ -49,9 +49,9 @@ class Decogarden2():
 
     def __check_for_points_deco(self):
         placed_deco = self.__data.get("data", {}).get("data", {}).get("data_grid", {})
-        if placed_deco == []: return False # no decoration placed
-        for field, attributes in placed_deco.items():
-            if attributes.get("nextclick", 0):
-                return True
+        if placed_deco:
+            for field, attributes in placed_deco.items():
+                if attributes.get("nextclick", 0):
+                    return True
         return False
 
