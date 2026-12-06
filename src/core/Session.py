@@ -28,6 +28,8 @@ class Session:
 
     def __is_expired(self):
         """Check if open session is elapsed"""
+        if self.__end_time is None:
+            return True
         return time.time() > self.__end_time
 
     def is_valid(self):
@@ -60,6 +62,8 @@ class Session:
 
     def get_remaining_time(self):
         """Get remaining time unit the session expires"""
+        if self.__end_time is None:
+            return 0
         return self.__end_time - time.time()
 
     def get_session_id(self):
