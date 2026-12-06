@@ -37,13 +37,6 @@ class HTTPConnection:
         self.__unr = None
         self.__portunr = None
 
-    def __del__(self):
-        self.__session = None
-        self.__token = None
-        self.__userID = None
-        self.__unr = None
-        self.__portunr = None
-
     def token(self):
         return self.__token
 
@@ -247,7 +240,6 @@ class HTTPConnection:
                 raise HTTPRequestError('Session wurde nicht gelöscht')
             
             self.__session.close()
-            self.__del__()
 
             return True
         except Exception:
