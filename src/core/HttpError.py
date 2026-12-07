@@ -2,29 +2,13 @@
 # -*- coding: utf-8 -*-
 
 class HTTPStateError(Exception):
-    def __init__(self, value):
-        self.value = value
-
-    def __str__(self):
-        return repr(self.value)
+    """Raised if HTTP State is not OK or not found."""
 
 class JSONError(Exception):
-    def __init__(self, value):
-        self.value = value
-
-    def __str__(self):
-        return repr(self.value)
+    """Raised if JSON data is unavailable or invalid."""
 
 class HTTPRequestError(Exception):
-    def __init__(self, value):
-        self.value = value
-
-    def __str__(self):
-        return repr(self.value)
+    """Raised if HTTP request failed."""
 
 class YAMLError(Exception):
-    def __init__(self, value):
-        self.value = value
-
-    def __str__(self):
-        return repr(self.value)
+    """Raised if YAML content is unavailable or invalid."""
