@@ -4,7 +4,6 @@
 from src.core.HTTPCommunication import HTTPConnection
 from src.core.HttpError import HTTPContentError
 from src.shop.ShopError import ShopError, FullInventoryError, InsufficientFundsError
-from src.logger.Logger import Logger
 from urllib.parse import urlencode
 
 class Http:
