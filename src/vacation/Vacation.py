@@ -120,7 +120,8 @@ class Vacation:
                 if pid:
                     if self.__stock.get_stock_by_product_id(pid) < amount:
                         if buy_from_shop:
-                            self.__shop.buy(product_name=pid, amount=amount)
+                            if not self.__shop.buy(product=pid, amount=amount):
+                                return
                         else:
                             return
                     Logger().print(f"Refill location_id: {location} pid: {pid} amount: {amount}")
