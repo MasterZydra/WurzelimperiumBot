@@ -4,6 +4,9 @@
 class HTTPStateError(Exception):
     """Raised if HTTP State is not OK or not found."""
 
+class HTTPContentError(Exception):
+    """Raised if an ingame error message was found in HTTP content."""
+
 class JSONError(Exception):
     """Raised if JSON data is unavailable or invalid."""
 

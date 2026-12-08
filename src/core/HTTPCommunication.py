@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 import json, re, httplib2, yaml, i18n
 from http.cookies import SimpleCookie
 from http import HTTPStatus
-from src.core.HttpError import HTTPStateError, JSONError, HTTPRequestError, YAMLError
+from src.core.HttpError import HTTPStateError, HTTPContentError, JSONError, HTTPRequestError, YAMLError
 from src.core.ServerUrls import SERVER_URLS
 from src.core.Session import Session
 from src.logger.Logger import Logger
@@ -70,6 +70,15 @@ class HTTPConnection:
         if not (response['status'] == str(HTTPStatus.FOUND.value)):
             Logger().info('HTTP State: ' + str(response['status']))
             raise HTTPStateError('HTTP Status ist nicht FOUND')
+
+    def check_http_content_for_errormessage(self, content):
+        """Prüft, ob im HTML Content eine Fehlermeldung im Spiel zu erkennen ist."""
+        content = content.decode('utf-8')
+        pattern = r'\$\(\"errorpopupmsg\"\)\.\w+=\"(.*?)\";'
+        match = re.search(pattern, content)
+        if match:
+            error_message = match.group(1)
+            raise HTTPContentError(error_message)
 
     def get_json_and_check_for_success(self, content):
         """Aufbereitung und Prüfung der vom Server empfangenen JSON Daten."""
