@@ -152,8 +152,7 @@ class Birds:
                     Logger().print("ERROR1 - buying disabled")
                     return False
 
-                buy = self.__shop.buy(product_name=pid, amount=amount)
-                if not buy:
+                if not self.__shop.buy(product=pid, amount=amount):
                     return False
 
         return True
@@ -204,7 +203,8 @@ class Birds:
                 for pid, amount in job_products.items():
                     if self.__stock.get_stock_by_product_id(pid) < amount:
                         if buy_from_shop:
-                            self.__shop.buy(product_name=pid, amount=amount)
+                            if not self.__shop.buy(product=pid, amount=amount):
+                                return
                         else:
                             return #TODO: log error
 
@@ -257,7 +257,8 @@ class Birds:
             amount = math.ceil(load_max/3/price)
             if self.__stock.get_stock_by_product_id(pid) < amount:
                 if buy_from_shop:
-                    self.__shop.buy(product_name=pid, amount=amount)
+                    if not self.__shop.buy(product=pid, amount=amount):
+                        return False
                 else:
                     Logger().error("Buying in shop is disabled")
                     return False

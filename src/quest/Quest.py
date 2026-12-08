@@ -53,7 +53,8 @@ class Quest:
 
             if needed >= stored:
                 missing = abs(needed - stored) + 10
-                self.shop.buy(product.get_id(),missing)
+                if not self.shop.buy(product.get_id(), missing):
+                    continue
 
             self.__http.send_infinity_quest(questnr, product.get_id(), needed)
 

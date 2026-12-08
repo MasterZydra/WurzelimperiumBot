@@ -370,7 +370,7 @@ class WurzelBot:
                 if not buy_from_shop:
                     return False, stock_list
 
-                if self.shop.buy(int(id), minimal_balance):
+                if not self.shop.buy(int(id), minimal_balance):
                     return False, stock_list
                 stock_list[id] += minimal_balance
 

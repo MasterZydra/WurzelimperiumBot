@@ -87,7 +87,8 @@ class Snailracing:
         for pid, amount in bar_products.items():
             if self.__stock.get_stock_by_product_id(pid) < amount:
                 if buy_from_shop:
-                    self.__shop.buy(product_name=int(pid), amount=amount)
+                    if not self.__shop.buy(product=int(pid), amount=amount):
+                        return False
                 else:
                     return False
         return True

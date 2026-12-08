@@ -127,8 +127,10 @@ class Mine:
                 if not amount >= self.__get_product_stock(pid): #zu wenig Produkte auf Lager
                     if not buy_from_shop:
                         return False
-                    self.__shop.buy(product_name=int(pid), amount=amount)
-                self.__shop.buy(product_name=2, amount=1)
+                    if not self.__shop.buy(product=int(pid), amount=amount):
+                        return False
+                if not self.__shop.buy(product=2, amount=1):
+                    return False
                 content = self.__http.refill_worker_energy(worker, pid, amount)
                 self.__set_data(content)
 
